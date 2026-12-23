@@ -61,6 +61,9 @@ export default class AdminForthAdapterGithubOauth2 implements OAuth2Adapter {
       if (userData.error) {
         throw new Error(userData.error_description || userData.error);
       }
+      if (!userData.id) {
+        throw new Error(`GitHub did not return the user: ${userData.message}`);
+      }
 
       // If email is not public, fetch email separately
       if (!userData.email) {
